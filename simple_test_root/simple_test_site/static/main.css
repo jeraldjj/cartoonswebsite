@@ -56,5 +56,17 @@ body {
 	padding-right: 10px;
 }
 #logo {
-	padding: 10px;
-}
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 999;
+  }
+#logo img {
+    width: 60px;
+    height: auto;
+    transition: transform 0.2s ease;
+  }
+  
+  #logo img:hover {
+    transform: scale(1.1);
+  }
