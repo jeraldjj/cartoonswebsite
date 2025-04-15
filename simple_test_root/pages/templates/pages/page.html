@@ -15,4 +15,7 @@
 	{% autoescape off %}
 	<p>{{ content }}</p>
 	{% endautoescape %}
+    {% autoescape off %}
+    <img src="{{ pic.url }}"/>
+    {% endautoescape %}
 {% endblock main_content %}

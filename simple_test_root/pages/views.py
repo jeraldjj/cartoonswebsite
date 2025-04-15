@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.shortcuts import get_object_or_404
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
 from datetime import date
@@ -8,18 +9,21 @@ from .contact import ContactForm
 
 def index(request, pagename=''):
 	pagename = '/' + pagename
-	pg = Page.objects.get(permalink=pagename)
+	pg = get_object_or_404(Page, permalink=pagename)
 	t = date.today()
 	month = t.strftime('%b')
 	year = t.year
 	context = {
 		'title': pg.title,
 		'content': pg.bodytext,
-        'last_updated': pg.update_date,
+		'last_updated': pg.update_date,
 		'page_list': Page.objects.all(),
-		'welcome': f'Welcome to {month}{year}'
-	}
+		'welcome': f'Welcome to {month}{year}',
+		'pic' : pg.pic
+		}
 	return render(request, 'pages/page.html', context)
+
+
 
 
 def contact(request):
