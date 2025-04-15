@@ -1,6 +1,6 @@
 # 2025 CSC1025 Project02
 
-read me test - jerald
+Jerald Josit John - jerald.jositjohn2@mail.dcu.ie - 23410104
 
 ## Getting started
 
