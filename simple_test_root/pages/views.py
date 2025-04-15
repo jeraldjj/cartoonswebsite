@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
+from datetime import date
 
 from . models import Page
 from .contact import ContactForm
@@ -8,11 +9,15 @@ from .contact import ContactForm
 def index(request, pagename=''):
 	pagename = '/' + pagename
 	pg = Page.objects.get(permalink=pagename)
+	t = date.today()
+	month = t.strftime('%b')
+	year = t.year
 	context = {
 		'title': pg.title,
 		'content': pg.bodytext,
         'last_updated': pg.update_date,
 		'page_list': Page.objects.all(),
+		'welcome': f'Welcome to {month}{year}'
 	}
 	return render(request, 'pages/page.html', context)
 
