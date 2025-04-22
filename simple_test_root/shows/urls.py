@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from .views import vote_show
 
 urlpatterns = [
     # Show urls
@@ -13,4 +14,6 @@ urlpatterns = [
     path('<int:show_pk>/review/create/', views.ReviewCreateView.as_view(), name='review_create'),
     path('<int:show_pk>/review/<int:pk>/update/', views.ReviewUpdateView.as_view(), name='review_update'),
     path('<int:show_pk>/review/<int:pk>/delete/', views.ReviewDeleteView.as_view(), name='review_delete'),
+
+    path('<int:pk>/vote/', vote_show, name='vote_show')
 ]
