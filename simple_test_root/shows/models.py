@@ -8,6 +8,8 @@ class Show(models.Model):
     age_rating = models.CharField(max_length=10)
     image = models.ImageField(upload_to='show_images/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    votes = models.IntegerField(default=0)
+    voters = models.ManyToManyField(User, related_name='voted_shows', blank=True)
 
     def __str__(self):
         return self.title
