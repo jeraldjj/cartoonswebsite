@@ -2,10 +2,29 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.utils.decorators import method_decorator
 from django.contrib.auth.models import Group
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from .models import Show, Review
+from django.contrib import messages
+from django.views.decorators.http import require_POST
+
+
+@require_POST 
+@login_required
+def vote_show(request, pk):
+    show = get_object_or_404(Show, pk=pk)
+    user = request.user
+
+    if user in show.voters.all():
+        messages.warning(request, "You have already voted for this show.")
+    else:
+        show.votes += 1
+        show.voters.add(user)
+        show.save()
+        messages.success(request, "Thanks for voting!")
+
+    return redirect('show_detail', pk=pk)
 
 def is_media_agent(user):
     return user.is_authenticated and user.groups.filter(name='MediaAgent').exists()
@@ -73,3 +92,5 @@ class ReviewDeleteView(DeleteView):
         context = super().get_context_data(**kwargs)
         context['show'] = self.object.show
         return context
+    
+

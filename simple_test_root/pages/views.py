@@ -17,7 +17,7 @@ def index(request, pagename=''):
 		'title': pg.title,
 		'content': pg.bodytext,
 		'last_updated': pg.update_date,
-		'page_list': Page.objects.all(),
+		'page_list': Page.objects.exclude(permalink='/'),
 		'welcome': f'Welcome to {month}{year}',
 		'pic' : pg.pic
 		}
@@ -47,7 +47,7 @@ def contact(request):
 			submitted = True
 	context = {
 		'form': form,
-		'page_list': Page.objects.all(),
+		'page_list': Page.objects.exclude(permalink='/'),
 		'submitted': submitted
 	}
 	return render(request, 'pages/contact.html', context)
