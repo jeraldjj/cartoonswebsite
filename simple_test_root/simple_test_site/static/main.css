@@ -10,6 +10,10 @@ body {
     padding: 0;
 }
 
+h1, h2, h3, h4, h5, h6, p, li, a, span, label, input, textarea, select {
+    color: white;
+}
+
 #wrapper {
     margin-top: 0;
     margin-left: auto;
@@ -88,6 +92,7 @@ body {
     margin-right: 10px;
     padding: 20px 10px;
     box-sizing: border-box;
+    color: #d0d0d0;
 }
 
 .card {
@@ -154,6 +159,7 @@ body {
     transform: scale(1.1);
 }
 
+/*flexbox sect*/
 .show-grid {
     display: flex;
     flex-wrap: wrap;
@@ -168,6 +174,7 @@ body {
     width: calc(50% - 20px);
     box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     border-radius: 8px;
+    color: #d0d0d0;
 }
 
 .show-card img {
@@ -179,6 +186,7 @@ body {
 
 .show-card h3 {
     margin-top: 0;
+    color: #ffcc00;
 }
 
 .form-box {
