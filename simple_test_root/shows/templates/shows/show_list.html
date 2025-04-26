@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <h1>All Shows</h1>
+
+  {% if user.is_authenticated and user.groups.all.0.name == 'MediaAgent' %}
+    <a href="{% url 'show_create' %}" class="btn btn-success">Add New Show</a>
+  {% endif %}
+
+  <div class="show-grid">
+    {% for show in object_list %}
+      <div class="show-card">
+        {% if show.image %}
+          <img src="{{ show.image.url }}" alt="{{ show.title }}">
+        {% endif %}
+        <h3>{{ show.title }}</h3>
+        <p>{{ show.description|truncatewords:20 }}</p>
+        <a href="{% url 'show_detail' show.pk %}" class="btn">View</a>
+      </div>
+    {% empty %}
+      <p>No shows available.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

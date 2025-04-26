@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <h1>Are you sure you want to delete your review for "{{ show.title }}"?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+  </form>
+  <a href="{% url 'show_detail' pk=show.pk %}" class="btn btn-secondary">Cancel</a>
+{% endblock %}
