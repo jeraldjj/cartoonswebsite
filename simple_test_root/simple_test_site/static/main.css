@@ -1,11 +1,11 @@
 @charset "utf-8";
 
 body {
-    background-color: #E0E0E0;
+    background-color: #2c2c2c;
     font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 0.9em;
     text-align: justify;
-    color: #474747;
+    color: #d0d0d0;
     margin: 0;
     padding: 0;
 }
@@ -14,10 +14,10 @@ body {
     margin-top: 0;
     margin-left: auto;
     margin-right: auto;
-    background-color: #FFFFFF;
+    background-color: #1f1f1f;
     width: 800px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
 }
 
 #header {
@@ -43,10 +43,10 @@ body {
     margin-top: 5px;
     padding-top: 10px;
     padding-bottom: 10px;
-    background-color: #FFFFFF;
-    border-top: thin solid #BBBBBB;
+    background-color: #1f1f1f;
+    border-top: thin solid #444;
     clear: both;
-    color: #969696;
+    color: #999;
 }
 
 #leftsidebar {
@@ -77,7 +77,8 @@ body {
 }
 
 #nav li a:hover {
-    color: #ffffff;
+    background-color: #555;
+    color: #ffcc00;
 }
 
 #main {
@@ -90,12 +91,12 @@ body {
 }
 
 .card {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 8px;
     padding: 1em;
     margin-bottom: 1em;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 .card img {
@@ -105,20 +106,19 @@ body {
 
 .btn {
     display: inline-block;
-    padding: 0.4em 1em;
-    margin-top: 0.5em;
-    font-size: 0.9em;
-    color: white;
-    background-color: #007bff;
-    border: none;
-    border-radius: 3px;
+    padding: 6px 12px;
+    margin-top: 10px;
+    background-color: #ffcc00;
+    color: #1a1a1a;
     text-decoration: none;
-    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: bold;
     transition: background-color 0.2s ease;
 }
 
 .btn:hover {
-    background-color: #0056b3;
+    background-color: #e6b800;
 }
 
 .btn-danger {
@@ -162,11 +162,11 @@ body {
 }
 
 .show-card {
-    background-color: #fff;
-    border: 1px solid #ccc;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
     padding: 15px;
     width: calc(50% - 20px);
-    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     border-radius: 8px;
 }
 
@@ -181,26 +181,11 @@ body {
     margin-top: 0;
 }
 
-.btn {
-    display: inline-block;
-    padding: 6px 12px;
-    margin-top: 10px;
-    background-color: #5c85d6;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 0.9em;
-}
-
-.btn:hover {
-    background-color: #466bb3;
-}
-
 .form-box {
-    background-color: #fff;
+    background-color: #2b2b2b;
     padding: 20px;
     border-radius: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid #444;
     max-width: 500px;
     margin: 0 auto;
 }
@@ -212,9 +197,11 @@ body {
     width: 100%;
     padding: 8px;
     margin-bottom: 12px;
-    border: 1px solid #bbb;
+    border: 1px solid #555;
     border-radius: 4px;
     box-sizing: border-box;
+    background-color: #1f1f1f;
+    color: #d0d0d0;
 }
 
 .btn-success {
